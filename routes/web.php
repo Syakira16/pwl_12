@@ -27,4 +27,8 @@ Route::middleware('auth')->group(function(){
     Route::delete('/books/{id}', [BukuController::class, 'destroy'])->name('books.destroy');
 });
 
+Route::resource('categories', CategoryController::class);
+Route::match(['put', 'patch'], '/categories/{id}', [BookController::class, 'update'])->name('categories.update');
+Route::resource('bookshelves', BookshelfController::class);
+
 require __DIR__.'/auth.php';
